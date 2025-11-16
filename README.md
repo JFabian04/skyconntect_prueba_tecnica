@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SkyConnect Explorer
 
-## Getting Started
+Aplicación técnica que muestra búsqueda, paginación y detalle de aeropuertos.  
+Para la evaluación se recomienda ejecutar la versión de producción (`build` + `start`)
+---
 
-First, run the development server:
+## Advertencia importante sobre consumo de API
+
+**AviationStack tiene un límite bajo de peticiones en el plan actual.  
+Por este motivo, el servidor debe iniciarse UNA SOLA VEZ durante la evaluación.  
+Cada reinicio borra la caché en memoria y generará nuevas peticiones a la API externa, agotando rápidamente la cuota.
+Lo cuál puede terminar el alance de la API Externa y no permitir el correcto uso de la app.**
+
+---
+
+## Requisitos mínimos
+- Node.js: v22.x recomendados  
+- npm: 10.x  
+- Plataforma: Windows, macOS o Linux (probado localmente en Windows)
+
+---
+
+## Instalación
+
+Instalar dependencias:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Ejecución
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. Compilar la aplicación
 
-## Learn More
+```bash
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+### 2. Iniciar en modo producción (solo una vez)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Ejecutar en un puerto diferente:
 
-## Deploy on Vercel
+```bash
+PORT=puerto npm start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+La aplicación quedará disponible en:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+http://localhost:3000
+```
+
+---
+
+## Notas importantes sobre la API externa y la caché
+
+El endpoint local `/api/airports` (API de Aviationstack) utiliza una caché en memoria:
+
+- Duración por defecto: 1 hora  
+- Si la caché está vacía, la primera solicitud puede descargar y almacenar el catálogo desde AviationStack, consumiendo cuota.  
+- Cada reinicio del servidor borra la caché, lo que generará nuevas solicitudes externas.  
+- Por esto es fundamental iniciar el servidor una sola vez durante la evaluación.
+
+### Variables de entorno (opcional)
+
+```
+NEXT_PUBLIC_AVIATIONSTACK_KEY=tu_api_key
+```
+
+---
+
+## Tests
+
+Ejecutar pruebas:
+
+```bash
+npm run test
+```
+
+---
+
+## Errores y logs
+
+- Durante la primera carga pueden aparecer mensajes como:  
+  `Caché actualizado con N aeropuertos`
+- Si la API externa rechaza solicitudes por límite de uso, aparecerán errores 429.
+
+---
+
+## Consejos de evaluación
+
+- Ejecutar `npm run build` + `npm start` una sola vez.  
+- No reiniciar el servidor para evitar consumo doble o triple de la cuota externa.  
+- Navegar por las páginas principales con la caché ya inicializada.
