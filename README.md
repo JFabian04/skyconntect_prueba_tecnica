@@ -1,7 +1,7 @@
 # SkyConnect Explorer
 
 Aplicación técnica que muestra búsqueda, paginación y detalle de aeropuertos.  
-Para la evaluación se recomienda ejecutar la versión de producción (`build` + `start`)
+## Para la evaluación se recomienda ejecutar la versión de producción (`build` + `start`)
 ---
 
 ## Advertencia importante sobre consumo de API

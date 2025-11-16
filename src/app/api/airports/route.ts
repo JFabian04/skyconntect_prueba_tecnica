@@ -50,7 +50,7 @@ async function fetchAllAirports(): Promise<Airport[]> {
     }
   }
 
-  // Only cache when we actually fetched airports
+  // Setea el cache con el dataset de la API
   if (allAirports.length > 0) {
     airportsCache.set(allAirports);
   }
